@@ -1,0 +1,15 @@
+services:
+  mongodb:
+    image: mongodb/mongodb-community-server:latest
+    container_name: mecha_mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: M0d3l$$ar3co0!
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:

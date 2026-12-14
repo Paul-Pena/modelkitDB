@@ -1,0 +1,57 @@
+-- Author: Paul Pena
+
+-- Queries for the MongoDB Mecha Database
+
+use("mecha")
+
+-- Q1 
+-- Insert one newly finished model kit into the database.
+db.modelkits.insertOne(
+  {
+    mecha_id: 61,
+    mechaname: "Aile Strike Gundam",
+    scale: "1/100",
+    brand: "Bandai",
+    build: "Finished",
+    series: [
+      "Mobile Suit Gundam Seed",
+      "Gundam"
+    ]
+  }
+)
+
+--Q2 
+-- Find all model kits that come from the Mobile Suit Gundam Seed series. 
+db.modelkits.find({series: "Mobile Suit Gundam Seed"})
+
+--Q3
+-- Find all model kits with the build status of in-progress and that are 1/144 scale
+db.modelkits.find({build: "In-progress", scale: "1/144"})
+
+--Q4 
+-- Find all model kits at 1/100 scale or non scale
+db.modelkits.find({
+  $or: [
+    {scale: "1/100"},
+    {scale: "Non-scale"}
+  ]
+ }
+)
+
+--Q5
+-- Update the name of the model kit Aile Strike Gundam to Sword Strike Gundam
+db.modelkits.updateOne({mechaname: "Aile Strike Gundam"},
+	{
+		$set: {
+                        mechaname: "Sword Strike Gundam"
+                      }
+     	}
+)
+
+--Q6
+-- Remove the model kit with the mecha_id of 56
+db.modelkits.deleteOne({mecha_id: 56})
+
+--Q7
+# Query to look for all models with a mechname that starts with the letter D.
+db.modelkits.find({"mechaname": {"$regex": "^D"}})
