@@ -75,10 +75,3 @@ print(f" Deleted Count: {res6.deleted_count}\n")
 # Query to look for all models with a mechname that starts with the letter D.
 q7 = {"mechaname": {"$regex": "^D"}}
 print_find("Q7", col.find(q7))
-
-#Reflection
-print("""Reflection:
-I chose to use the NoSql MongoDB becasue of my previous experience with it. I tried to use MongoDB atlas to store data online and access 
-it in a project from a previous semestar and stuggled a lot with it. However, I heard MongoDB is commonly used in web development. Since 
-web development is something I'm interested in doing, I figured this would be the best database to use. Thanks to this experience I'm now
-more confient in my ability to work with and use MongoDB and JSON data.""")
