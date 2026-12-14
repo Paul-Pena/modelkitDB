@@ -50,8 +50,10 @@ docker cp mecha.json mecha_mongo:/tmp/mecha.json
 docker exec -it mecha_mongo bash
 
 # Import the JSON file into a mongodb database
-# Use this password when prompted; password: M0d3l$ar3co0!
 mongoimport --port 27017 --authenticationDatabase "admin" -u "root" --db mecha --collection modelkits --file /tmp/mecha.json
+
+# Use this password when prompted
+password: M0d3l$ar3co0!
 
 # Connect to Mongo DB via the CLI
 # Use the password above
